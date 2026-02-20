@@ -111,6 +111,8 @@ Paste and run:
 npm install -g @anthropic/claude-code
 ```
 
+This installs Claude Code **globally** on your Mac — you'll be able to use it in any folder, not just Second Brain. If you later want to use it for coding, writing, or other projects, just open Terminal in any folder and type `claude`.
+
 ---
 
 ## Step 8: Launch Claude Code
@@ -121,14 +123,25 @@ claude
 
 First time it will ask you to log in:
 - If you have an Anthropic account — log in
-- If you don't — create one at **https://console.anthropic.com** (requires a Pro plan)
+- If you don't — create one at **https://console.anthropic.com** (requires a Max plan)
 - Follow the prompts until you're logged in
 
 ---
 
-## Step 9: Start the Onboarding
+## Step 9: Enable Your Service Connectors
 
-Once Claude Code is running, type this:
+Before starting the onboarding, let's enable the built-in connectors so Claude can access your apps.
+
+1. Go to **https://claude.ai/settings/connectors** in your browser
+2. You'll see a list of services (Todoist, Telegram, Google, etc.)
+3. Enable the ones you use — click each one and follow the login prompts
+4. These connectors are **tied to your account**, so they'll work in every project automatically
+
+---
+
+## Step 10: Start the Onboarding
+
+Back in Terminal (where Claude Code is running), type this:
 
 ```
 Run the onboarding from ONBOARD.md
@@ -141,8 +154,16 @@ Run the onboarding from ONBOARD.md
 ## What You'll Need During Onboarding
 
 Have these ready so the setup goes faster:
-- Your **Gmail password** or know how to create an App Password (the AI will guide you)
+- Your **Gmail password** or know how to create an App Password (the AI will guide you if needed)
 - Your **Telegram** open on your phone (for authentication if needed)
-- A list of **apps you use**: messaging (WhatsApp, Signal, etc.), calendar, task manager, note-taking
+- A list of **apps you use**: messaging (WhatsApp, Signal, etc.), calendar, task manager, note-taking, call recording
 - Think about **3-5 people** most important in your life (family, close friends, key colleagues)
 - Think about **3-5 things** you're currently focused on (work projects, personal goals)
+
+---
+
+## Good to Know
+
+- **Claude Code works everywhere** — after this setup, you can use `claude` in any folder on your Mac for any task (coding, writing, research, etc.)
+- **Your service connections are global** — Telegram, Gmail, Todoist etc. are tied to your Claude account, not to a specific folder. They'll work in any project.
+- **Second Brain is just one project** — your `second-brain` folder is where your personal knowledge lives, but Claude Code itself is a general-purpose tool you can use for anything.

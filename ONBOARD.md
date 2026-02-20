@@ -13,185 +13,37 @@ You are setting up a new Second Brain for a new user. This is their first time u
 
 **IMPORTANT:** After completing ALL phases, DELETE this ONBOARD.md file and commit. It's a one-time setup guide.
 
+### Global vs Project-Level Config
+
+Claude Code is installed globally and works in any folder. Service connections (MCP servers) should also be configured globally so the user can use them in future projects too:
+
+- **Built-in Claude AI connectors** (Todoist, Telegram, Slack, etc. enabled at claude.ai/settings/connectors) → automatically global, tied to the user's account. Available everywhere.
+- **Custom MCP servers** (IMAP for Gmail, etc. added via `claude mcp add`) → use `--scope user` flag to make them global. Do NOT use `--scope project` or default scope, as that would limit them to this folder only.
+
+Example:
+```bash
+# CORRECT — available in every project
+claude mcp add my-server --scope user ...
+
+# WRONG — only works in second-brain folder
+claude mcp add my-server ...
+```
+
 ---
 
-## Phase 0: Prerequisites Check (15-20 min)
+## Phase 0: Prerequisites Check (2 min)
 
-Before we can do anything, we need to make sure the right tools are installed on this Mac. Walk the user through each step. If something is already installed, skip it.
-
-### 0.1: Open Terminal
-
-If the user is not already in a terminal, guide them:
-```
-First, let's open Terminal. You can find it by:
-- Press Cmd + Space (Spotlight), type "Terminal", press Enter
-- Or go to Applications → Utilities → Terminal
-
-This is where we'll run commands. Don't worry — I'll tell you exactly what to type.
-```
-
-### 0.2: Install Homebrew (Mac package manager)
-
-Check if Homebrew is installed:
-```bash
-which brew
-```
-
-If NOT installed, tell the user:
-```
-We need to install Homebrew first — it's a tool that makes installing other software easy on Mac.
-
-Copy and paste this entire command into Terminal and press Enter:
-```
-```bash
-/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-```
-```
-It will ask for your Mac password (the one you use to log in).
-When you type the password, you won't see any characters — that's normal, just type it and press Enter.
-This might take a few minutes. Wait until you see your command prompt again.
-```
-
-After installation, Homebrew may print instructions about adding it to your PATH. If it does, guide the user to run those commands.
-
-Verify:
-```bash
-brew --version
-```
-
-### 0.3: Install Node.js
-
-Check if Node.js is installed:
-```bash
-node --version
-```
-
-If NOT installed:
-```bash
-brew install node
-```
-
-Verify:
-```bash
-node --version
-npm --version
-```
-Both should print version numbers.
-
-### 0.4: Install Git (usually pre-installed on Mac)
-
-Check:
-```bash
-git --version
-```
-
-If NOT installed (rare on Mac):
-```bash
-brew install git
-```
-
-### 0.5: GitHub Account
-
-Ask the user:
-```
-Do you have a GitHub account?
-- If yes: Great, we'll use it.
-- If no: You'll need one to save your Second Brain and access it from other devices.
-  Go to https://github.com/join and create a free account.
-  Pick a username, use your email, set a password. Come back when you're done.
-```
-
-Once they have an account, set up Git identity:
-```bash
-git config --global user.name "Their Full Name"
-git config --global user.email "their-email@example.com"
-```
-
-### 0.6: GitHub CLI (gh)
-
-Check if installed:
-```bash
-gh --version
-```
-
-If NOT installed:
-```bash
-brew install gh
-```
-
-Then authenticate:
-```
-Now let's log into GitHub from the terminal. Run this command:
-```
-```bash
-gh auth login
-```
-```
-It will ask you some questions:
-- "What account do you want to log into?" → Choose "GitHub.com"
-- "What is your preferred protocol?" → Choose "HTTPS"
-- "Authenticate Git with your GitHub credentials?" → Yes
-- "How would you like to authenticate?" → Choose "Login with a web browser"
-- It will give you a code — copy it, then press Enter
-- A browser window will open — paste the code there and click "Authorize"
-
-Once done, you should see "Logged in as [your-username]".
-```
-
-### 0.7: Create Their Own Repo from Template
-
-```
-Now let's create your personal Second Brain repository.
-This will be YOUR private copy — nobody else can see it.
-```
+The user should have already completed the steps in SETUP-FOR-FRIEND.md. Quickly verify:
 
 ```bash
-gh repo create second-brain --template alexkrnlv/second-brain-template --private --clone
-cd second-brain
+brew --version    # Should show Homebrew version
+node --version    # Should show Node version
+gh auth status    # Should show "Logged in to github.com"
+git remote -v     # Should show their second-brain repo
+claude --version  # Should show Claude Code version
 ```
 
-Verify:
-```bash
-ls
-```
-Should show: `INBOX/  ONBOARD.md  README-FOR-CLAUDE.md  README.md  cold/  hot/  scripts/  warm/`
-
-### 0.8: Install Claude Code
-
-Check if Claude Code is installed:
-```bash
-claude --version
-```
-
-If NOT installed:
-```bash
-npm install -g @anthropic/claude-code
-```
-
-Then the user needs to authenticate:
-```
-Now let's log into Claude. Run:
-```
-```bash
-claude
-```
-```
-It will ask you to log in with your Anthropic account.
-- If you have one: log in
-- If you don't: you'll need to create one at https://console.anthropic.com
-  (Claude Code requires a paid plan — Pro or Team)
-
-Follow the prompts to authenticate. Once logged in, you're ready to go.
-```
-
-### 0.9: Install VS Code (Optional but Recommended)
-
-```
-Do you want to use VS Code as your editor? It works nicely with Claude Code.
-- If yes: Download it from https://code.visualstudio.com
-- If you already have it: Great, you can open this folder with: code .
-- If you prefer to just use Terminal: That's fine too, we'll continue here.
-```
+If anything is missing, the detailed installation steps are in SETUP-FOR-FRIEND.md — walk the user through the relevant step. Otherwise, move on to Phase 1.
 
 ---
 
@@ -385,6 +237,16 @@ Work through each connectable service in priority order. For each service:
 2. Walk through setup step by step
 3. Test the connection
 4. Record result
+
+### Important: Built-in vs Custom MCP
+
+**First, check what's already available.** The user may have enabled connectors at claude.ai/settings/connectors before starting. Run `ToolSearch` for each service to see what's already loaded. Built-in Claude AI connectors (prefixed with `mcp__claude_ai_*`) are automatically global.
+
+**For any custom MCP server** you need to install (like IMAP for Gmail), always use `--scope user`:
+```bash
+claude mcp add server-name --scope user --transport stdio npx -y package-name
+```
+This ensures the server is available in ALL projects, not just second-brain.
 
 ### Priority Order
 1. **Task Manager** (Todoist recommended — or whatever they use)
