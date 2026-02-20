@@ -183,7 +183,7 @@ SOCIAL & OTHER:
 ### How to Determine Connectability
 
 **Likely connectable now (built-in Claude AI MCP connectors):**
-- Todoist, Telegram, Slack, Google services (via IMAP/CalDAV)
+- Todoist, Telegram, Slack, Google services (via IMAP/CalDAV), Brave Search, Chrome DevTools
 
 **Connectable with setup (community/third-party MCP servers):**
 - Search npm/GitHub for `[service-name]-mcp` or `mcp-[service-name]`
@@ -243,9 +243,12 @@ Custom servers are kept in `.mcp.json` inside the second-brain folder — they'r
 2. **Primary Messaging** (Telegram, WhatsApp, Signal — whatever they use most)
 3. **Email** (Gmail, Outlook, etc.)
 4. **Calendar** (Google, Apple, etc.)
-5. **Meeting Recording** (Fireflies, Otter, etc. — if they use one)
-6. **Documents** (Google Drive, Notion, etc.)
-7. **Everything else**
+5. **Brave Search** (web search — useful for everyone)
+6. **Chrome DevTools** (browser automation — useful for everyone)
+7. **Claude Chrome Extension** (browser companion — just install, no MCP needed)
+8. **Meeting Recording** (Fireflies, Otter, etc. — if they use one)
+9. **Documents** (Google Drive, Notion, etc.)
+10. **Everything else**
 
 ### Service: Todoist
 
@@ -388,6 +391,77 @@ Let's try connecting your document storage.
 - If available → connect and test
 - If not → "You can share specific documents by dropping them in INBOX/"
 
+### Service: Brave Search (recommended for everyone)
+
+```
+I'm going to set up Brave Search — this gives me the ability to search the web
+for you. Useful for research, fact-checking, finding contact info, and staying
+up to date on things.
+```
+
+**Setup steps:**
+1. The user needs a free Brave Search API key:
+   - Go to https://brave.com/search/api/
+   - Sign up for a free account (2,000 queries/month free)
+   - Copy the API key
+2. Add as project MCP server:
+   ```bash
+   claude mcp add brave-search --scope project --transport stdio -- npx -y @modelcontextprotocol/server-brave-search
+   ```
+3. Set the API key as environment variable in `.mcp.json` — edit the file to add:
+   ```json
+   "env": { "BRAVE_API_KEY": "their-key-here" }
+   ```
+4. Test: `ToolSearch` for "brave search" → `brave_web_search` with query "test", count 1.
+5. If it works → record as connected.
+
+### Service: Chrome DevTools (recommended for everyone)
+
+```
+I'm going to set up Chrome DevTools integration. This lets me see and interact
+with web pages open in your Chrome browser. Useful for reading articles,
+filling forms, and general web automation.
+
+For this to work, Chrome needs to be running with remote debugging enabled.
+```
+
+**Setup steps:**
+1. Add as project MCP server:
+   ```bash
+   claude mcp add chrome-devtools --scope project --transport stdio -- npx chrome-devtools-mcp@latest
+   ```
+2. Chrome needs to be launched with remote debugging. Create a shortcut or alias:
+   ```bash
+   # On Mac, you can create an alias in your shell profile:
+   alias chrome-debug='/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --remote-debugging-port=9222'
+   ```
+   Or tell the user: "Whenever you want me to interact with your browser, quit Chrome and relaunch it from Terminal with:
+   ```
+   /Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --remote-debugging-port=9222
+   ```
+3. Test: `ToolSearch` for "chrome devtools" → `mcp__chrome-devtools__list_pages` → should return a list of open tabs.
+4. If it works → record as connected.
+5. Note: this service only works when Chrome is open with debug mode. It's optional — everything else works without it.
+
+### Service: Claude Chrome Extension (install for convenience)
+
+```
+There's also a Claude Chrome Extension — it lets you use Claude directly
+in your browser. You can highlight text on any page and ask Claude about it,
+or use Claude to help navigate and fill forms in your browser.
+
+It's separate from Second Brain but very useful as a companion tool.
+```
+
+**Setup steps:**
+1. Go to https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn
+2. Click "Add to Chrome"
+3. Pin the extension: click the puzzle piece icon in Chrome → click the pin next to "Claude"
+4. Sign in with the same Anthropic account used for Claude Code
+5. That's it — the extension works independently, no MCP setup needed
+
+**Note:** The Chrome extension is NOT recorded in `connected_services` — it's a standalone browser tool, not an MCP integration.
+
 ### Service: Other (any additional service the user mentioned)
 
 For each remaining service:
@@ -431,6 +505,8 @@ Add MCP tool permissions based on what was connected:
 - IMAP → add search/read tools to allow; send/delete requires approval
 - CalDAV → add `"mcp__icloud-calendar__*"` to allow
 - Fireflies → add `"mcp__fireflies__*"` to allow
+- Brave Search → add `"mcp__brave-search__brave_web_search"` to allow
+- Chrome DevTools → add `"mcp__chrome-devtools__*"` to allow (read-only browser interaction is safe)
 - Any other connected service → add read tools to allow; write/send tools require approval
 
 **SAFETY RULE:** Message-sending and deletion tools should ALWAYS require user approval. Never auto-allow outbound actions.

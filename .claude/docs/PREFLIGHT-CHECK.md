@@ -17,7 +17,8 @@ This document defines how to verify MCP connectivity before running commands.
 | **Telegram** | `+telegram dialog` | `tg_dialogs` | Returns dialog list |
 | **Gmail (IMAP)** | `+imap email` | `imap_get_latest_emails` limit 1 | Returns email(s) |
 | **Google Calendar** | `+icloud calendar` | `get_my_icloud_calendars` | Returns calendar list |
-| **Brave Search** | `+brave search` | `brave_web_search` with test query | Returns results |
+| **Brave Search** | `+brave search` | `brave_web_search` with query `"test"`, count 1 | Returns results |
+| **Chrome DevTools** | `+chrome devtools` | `mcp__chrome-devtools__list_pages` | Returns page list (requires Chrome open) |
 
 ## Failure Handling
 
@@ -33,6 +34,6 @@ Only services listed there will be tested. Example:
 
 ```json
 {
-  "connected_services": ["todoist", "telegram", "gmail", "google_calendar"]
+  "connected_services": ["todoist", "telegram", "gmail", "google_calendar", "brave_search", "chrome_devtools"]
 }
 ```

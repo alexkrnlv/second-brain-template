@@ -139,7 +139,18 @@ Before starting the onboarding, let's enable the built-in connectors so Claude c
 
 ---
 
-## Step 10: Start the Onboarding
+## Step 10: Install Claude Chrome Extension
+
+This is a browser extension that lets you use Claude directly in Chrome — highlight text, ask questions, automate browser tasks.
+
+1. Open Chrome and go to **https://chromewebstore.google.com/detail/claude/fcoeoabgfenejglbffodgkkbkcdhcgfn**
+2. Click **"Add to Chrome"**
+3. Click the **puzzle piece icon** (top-right of Chrome) → click the **pin** next to "Claude"
+4. Sign in with the same account you used for Claude Code
+
+---
+
+## Step 11: Start the Onboarding
 
 Back in Terminal (where Claude Code is running), type this:
 

@@ -52,7 +52,9 @@ All data sources are queried directly via MCP. The exact set of connected servic
 | **Telegram** | Read dialogs, draft and send messages |
 | **Todoist** | Task management (source of truth for action items) |
 | **Google Drive** | Search and reference documents |
-| **Web Search** | Research and current information |
+| **Brave Search** | Web search — research, current events, fact-checking |
+| **Chrome DevTools** | Browser automation — read/interact with web pages (requires Chrome open) |
+| **Web Search** | Built-in web search (fallback if Brave not available) |
 
 > **Note:** Not all sources may be connected. Commands gracefully skip unavailable sources. Check `.sync-state/sessions.json` for `connected_services` to see what's active.
 
