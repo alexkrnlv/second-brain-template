@@ -1,0 +1,97 @@
+# Second Brain - Git Ignore
+
+# ===================
+# SYSTEM/OPERATIONAL (not knowledge)
+# ===================
+
+# Temporary processing files
+*.tmp
+*.log
+*.bak
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ===================
+# SENSITIVE DATA
+# ===================
+
+# Credentials (actual secrets should never be committed)
+**/SENSITIVE-*
+**/PRIVATE-*
+*.env
+.env.*
+.env.local
+
+# MCP config (contains auth tokens)
+.mcp.json
+
+# Machine-specific credential folders
+**/credentials/
+
+# ===================
+# BINARY/MEDIA FILES
+# ===================
+
+# Screenshots and images (keep knowledge text-based)
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.bmp
+*.ico
+*.webp
+
+# Videos
+*.mp4
+*.mov
+*.avi
+*.mkv
+
+# Audio
+*.mp3
+*.wav
+*.m4a
+
+# Archives
+*.zip
+*.tar
+*.gz
+*.rar
+
+# ===================
+# DATA FILES (process, don't store raw)
+# ===================
+
+# Spreadsheets (process into markdown)
+*.csv
+*.xlsx
+*.xls
+
+# PDFs (extract content into markdown)
+*.pdf
+
+# ===================
+# TEST/DEVELOPMENT
+# ===================
+
+# Test files
+*-test.json
+*-test.md
+test-*
+
+# Node/Python (if any scripts)
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.claude/settings.local.json
