@@ -15,19 +15,9 @@ You are setting up a new Second Brain for a new user. This is their first time u
 
 ### Global vs Project-Level Config
 
-Claude Code is installed globally and works in any folder. Service connections (MCP servers) should also be configured globally so the user can use them in future projects too:
-
 - **Built-in Claude AI connectors** (Todoist, Telegram, Slack, etc. enabled at claude.ai/settings/connectors) → automatically global, tied to the user's account. Available everywhere.
-- **Custom MCP servers** (IMAP for Gmail, etc. added via `claude mcp add`) → use `--scope user` flag to make them global. Do NOT use `--scope project` or default scope, as that would limit them to this folder only.
-
-Example:
-```bash
-# CORRECT — available in every project
-claude mcp add my-server --scope user ...
-
-# WRONG — only works in second-brain folder
-claude mcp add my-server ...
-```
+- **Custom MCP servers** (like IMAP for Gmail) → configured in this project's `.mcp.json`. They only work inside the second-brain folder, which is fine — email/calendar access is a Second Brain feature, not needed in other projects.
+- **Claude Code CLI** itself is installed globally and works in any folder for coding, writing, research, etc.
 
 ---
 
@@ -242,11 +232,11 @@ Work through each connectable service in priority order. For each service:
 
 **First, check what's already available.** The user may have enabled connectors at claude.ai/settings/connectors before starting. Run `ToolSearch` for each service to see what's already loaded. Built-in Claude AI connectors (prefixed with `mcp__claude_ai_*`) are automatically global.
 
-**For any custom MCP server** you need to install (like IMAP for Gmail), always use `--scope user`:
+**For any custom MCP server** you need to install (like IMAP for Gmail), add it to the project:
 ```bash
-claude mcp add server-name --scope user --transport stdio npx -y package-name
+claude mcp add server-name --scope project --transport stdio npx -y package-name
 ```
-This ensures the server is available in ALL projects, not just second-brain.
+Custom servers are kept in `.mcp.json` inside the second-brain folder — they're specific to this project.
 
 ### Priority Order
 1. **Task Manager** (Todoist recommended — or whatever they use)
