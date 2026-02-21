@@ -94,4 +94,11 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+
+# Telegram bot runtime
+tools/telegram-bot/.env
+tools/telegram-bot/venv/
+tools/telegram-bot/bot.log
+
+# Claude settings
 .claude/settings.local.json

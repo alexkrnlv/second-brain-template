@@ -339,6 +339,9 @@ Let's connect your Gmail so I can search your emails and help you draft replies.
 **Option B: Claude AI built-in Gmail connector**
 → Check via `ToolSearch` if built-in Google/Gmail tools exist.
 
+**Email Attachments (automatic):**
+Once Gmail is connected via IMAP, the attachment download script (`scripts/fetch-attachment.py`) will work automatically. It reads credentials from the same IMAP MCP config. No extra setup needed — the commands already know how to use it when they encounter emails with attachments.
+
 ### Service: Google Calendar
 
 ```
@@ -492,7 +495,8 @@ Start with base permissions:
       "Bash(ls *)",
       "Bash(du *)",
       "Bash(wc *)",
-      "Bash(mkdir *)"
+      "Bash(mkdir *)",
+      "Bash(python3 scripts/*)"
     ],
     "deny": []
   }
@@ -563,7 +567,99 @@ I'm going to do a quick check of all connected services.
 
 ---
 
-## Phase 7: First Commit & Wrap Up (2 min)
+## Phase 7: Set Up Telegram Bot — Mobile Access (10-15 min, optional)
+
+```
+One last cool thing — we can set up a Telegram bot that lets you use your
+Second Brain from your phone. You'll be able to:
+- Send text messages → get answers
+- Send voice messages → get voice replies
+- Run any skill (/startday, /endday, etc.) from Telegram
+- Send photos and documents → they go straight into INBOX/
+
+This means your Mac runs the brain 24/7, and you can access it from anywhere.
+
+Want to set this up? (It's optional — you can always add it later.)
+```
+
+**If yes, proceed. If no, skip to Phase 8.**
+
+### 7.1: Create a Telegram Bot
+
+Walk the user through:
+1. Open Telegram and search for **@BotFather**
+2. Send `/newbot`
+3. Choose a name (e.g. "My Second Brain")
+4. Choose a username (e.g. `mysecondbrainbot` — must end in `bot`)
+5. BotFather will give you a **token** — copy it
+
+### 7.2: Get API Keys (Optional — for Voice)
+
+```
+The bot works with text out of the box. But if you want voice messages
+(you speak → it speaks back), we need two extra API keys.
+This is optional — text works fine without them.
+```
+
+**For voice (optional):**
+1. **OpenAI API key** (for Whisper speech-to-text):
+   - Go to https://platform.openai.com/api-keys
+   - Create a key
+2. **ElevenLabs API key** (for text-to-speech):
+   - Go to https://elevenlabs.io → sign up → API key
+   - Free tier gives you enough for personal use
+
+### 7.3: Configure the Bot
+
+Create the `.env` file:
+```bash
+cat > tools/telegram-bot/.env << 'EOF'
+TELEGRAM_BOT_TOKEN=<their-bot-token>
+ALLOWED_USER_IDS=
+OPENAI_API_KEY=<optional-for-voice>
+ELEVENLABS_API_KEY=<optional-for-voice>
+EOF
+```
+
+### 7.4: Run Setup
+
+```bash
+chmod +x tools/telegram-bot/setup.sh
+bash tools/telegram-bot/setup.sh
+```
+
+This will:
+- Create a Python virtual environment
+- Install dependencies
+- Set up a LaunchAgent so the bot starts automatically on login
+- Start the bot
+
+### 7.5: Get User ID and Lock Down
+
+1. Open Telegram and send `/start` to the bot
+2. The bot will reply with your **Telegram user ID** (a number)
+3. Add it to the `.env` file:
+   ```
+   ALLOWED_USER_IDS=<their-user-id>
+   ```
+4. Restart the bot:
+   ```bash
+   launchctl unload ~/Library/LaunchAgents/com.secondbrain.telegram-bot.plist
+   launchctl load ~/Library/LaunchAgents/com.secondbrain.telegram-bot.plist
+   ```
+
+### 7.6: Test
+
+- Send a text message → should get a response
+- Send `/startday` → should run the morning briefing
+- Send a photo → should say "Saved to INBOX/"
+- If voice configured: send a voice message → should get voice reply
+
+**Record as connected in session state if working.**
+
+---
+
+## Phase 8: First Commit & Wrap Up (2 min)
 
 ```
 Everything is set up! Let me save all of this and make your first commit.
@@ -621,6 +717,7 @@ git push origin main
 - I'll always show you draft messages before sending anything
 - Run /organize-brain once a week to keep things clean
 - Everything is saved in Git — you can access from any device by cloning this repo
+- If Telegram Bot is set up: message the bot from your phone to use Second Brain on the go
 
 ### What's Next?
 - Tomorrow morning, say "good morning" and I'll give you a full briefing

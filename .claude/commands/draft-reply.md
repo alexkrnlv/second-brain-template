@@ -50,7 +50,13 @@ Read `warm/people/[firstname-lastname].md`:
 - For Telegram: read recent messages in the conversation
 - Identify what's being asked and what response is expected
 
-### 2.3: Relevant Knowledge
+### 2.3: Attachments
+If the email has attachments, follow `.claude/docs/EMAIL-ATTACHMENTS.md` protocol:
+- Use `scripts/fetch-attachment.py` to download relevant attachments to `INBOX/`
+- Read and analyze them with the `Read` tool before drafting a reply
+- Reference attachment content in the reply where appropriate
+
+### 2.4: Relevant Knowledge
 Based on the topic, load:
 - `hot/ACTIVE-PROJECTS.md` if project-related
 - `warm/projects/[project].md` for details

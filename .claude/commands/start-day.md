@@ -73,6 +73,7 @@ What to extract:
 - Replies needed → Todoist with @SBS label
 - Project updates → note for project file updates
 - New people → note for person file creation
+- **Attachments** → follow `.claude/docs/EMAIL-ATTACHMENTS.md` protocol. If an important email has attachments that need review, use `includeAttachmentText: true` for text extraction or `scripts/fetch-attachment.py` for binary downloads.
 
 Update: `.sync-state/sessions.json` → `data_pull_history.gmail.last_pull = [current_timestamp]`
 

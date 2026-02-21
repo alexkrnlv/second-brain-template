@@ -58,6 +58,12 @@ All data sources are queried directly via MCP. The exact set of connected servic
 
 > **Note:** Not all sources may be connected. Commands gracefully skip unavailable sources. Check `.sync-state/sessions.json` for `connected_services` to see what's active.
 
+### Email Attachments
+When emails have attachments, use `scripts/fetch-attachment.py` to download them to `INBOX/`. See `.claude/docs/EMAIL-ATTACHMENTS.md` for the full protocol. Text extraction via IMAP `includeAttachmentText: true` is the fast path; binary download is for images, spreadsheets, and complex PDFs.
+
+### Telegram Bot (Mobile Access)
+If configured, `tools/telegram-bot/` provides a Telegram bot that bridges messages to Claude Code CLI. Users can run skills, send text/voice, and upload files from their phone. The bot runs as a macOS LaunchAgent (auto-starts on login).
+
 ## Skills (Slash Commands)
 
 ### Daily Operations

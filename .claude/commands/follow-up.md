@@ -50,6 +50,7 @@ From `person-tracking.json`, get:
 - Search inbox for emails from this person in the last 14 days
 - Search sent for emails to this person in the last 14 days
 - Cross-reference to understand what's pending vs handled
+- **If emails have attachments** that are relevant to the follow-up context, download and analyze them per `.claude/docs/EMAIL-ATTACHMENTS.md` protocol using `scripts/fetch-attachment.py`
 
 ### 2.4: Todoist (If Connected)
 Check if there are Todoist tasks mentioning this person:

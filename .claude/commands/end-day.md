@@ -59,6 +59,7 @@ What to extract:
 - Truly unanswered emails from important people
 - Project updates
 - New people
+- **Attachments** → follow `.claude/docs/EMAIL-ATTACHMENTS.md` protocol. Download and analyze important attachments using `scripts/fetch-attachment.py`.
 
 Update: `.sync-state/sessions.json` → `data_pull_history.gmail.last_pull`
 
