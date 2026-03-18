@@ -95,10 +95,31 @@ __pycache__/
 .venv/
 venv/
 
-# Telegram bot runtime
+# ===================
+# TELEGRAM BOT
+# ===================
 tools/telegram-bot/.env
 tools/telegram-bot/venv/
 tools/telegram-bot/bot.log
 
-# Claude settings
+# ===================
+# MEMORY SERVER
+# ===================
+tools/memory-server/memory.db
+tools/memory-server/memory.db-wal
+tools/memory-server/memory.db-shm
+tools/memory-server/.venv/
+tools/memory-server/venv/
+
+# ===================
+# PROACTIVE LAYER
+# ===================
+tools/proactive/state.json
+tools/proactive/*.log
+tools/proactive/.venv/
+tools/proactive/venv/
+
+# ===================
+# CLAUDE SETTINGS
+# ===================
 .claude/settings.local.json

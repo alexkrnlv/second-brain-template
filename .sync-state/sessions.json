@@ -2,5 +2,12 @@
   "current_session": null,
   "last_session": null,
   "data_pull_history": {},
-  "connected_services": []
+  "connected_services": [],
+  "session_types": {
+    "start-day": "Morning briefing with full data pull from all sources",
+    "end-day": "Evening wrap-up with context sweep and tomorrow preview",
+    "finish-session": "Mid-session knowledge capture and persistence",
+    "plan-week": "Weekly planning, reflection, and priority setting",
+    "organize-brain": "Brain maintenance, archival, and health check"
+  }
 }

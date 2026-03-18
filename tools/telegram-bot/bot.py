@@ -78,12 +78,18 @@ SKILLS: dict[str, tuple[str, str, int]] = {
     "inbox":       ("process-inbox",       "Processing inbox",                       600),
     "startday":    ("start-day",           "Morning briefing — this takes a while",  900),
     "endday":      ("end-day",             "Running end-of-day",                     600),
+    "daily":       ("daily-post",          "Generating daily post options",           300),
+    "update":      ("send-update",         "Preparing update",                       300),
+    "checkin":     ("check-in",            "Running check-in",                       300),
     "planweek":    ("plan-week",           "Planning the week",                      600),
     "organize":    ("organize-brain",      "Organizing brain",                       600),
     "followup":    ("follow-up",           "Checking follow-ups",                    300),
+    "weekly":      ("weekly-report",       "Generating weekly report",               600),
     "finish":      ("finish-session",      "Finishing session",                      300),
     "prepmeet":    ("prep-meeting",        "Preparing meeting brief",                300),
+    "findtime":    ("find-time",           "Finding available time",                 300),
     "draftreply":  ("draft-reply",         "Drafting reply",                         300),
+    "actions":     ("review-actions",      "Reviewing action queue",                 300),
 }
 
 # ---------------------------------------------------------------------------
@@ -259,6 +265,7 @@ async def run_claude(
         stdout=asyncio.subprocess.PIPE,
         stderr=asyncio.subprocess.PIPE,
         cwd=str(SECOND_BRAIN_DIR),
+        limit=10 * 1024 * 1024,  # 10MB — default 64KB too small for large JSON events
     )
     running_procs[id(proc)] = proc
 

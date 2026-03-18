@@ -35,17 +35,22 @@ You should see something like `Homebrew 4.x.x`.
 
 ---
 
-## Step 3: Install Node.js
+## Step 3: Install Node.js and Python
 
 Paste and run:
 ```
-brew install node
+brew install node python3 uv
 ```
 
-Verify:
+Verify all three:
 ```
 node --version
+python3 --version
+uv --version
 ```
+
+- Node.js is needed for Claude Code and some MCP servers
+- Python 3 and `uv` are needed for the Telegram bot, Fragment Memory server, and Proactive Layer
 
 ---
 
@@ -133,9 +138,11 @@ First time it will ask you to log in:
 Before starting the onboarding, let's enable the built-in connectors so Claude can access your apps.
 
 1. Go to **https://claude.ai/settings/connectors** in your browser
-2. You'll see a list of services (Todoist, Telegram, Google, etc.)
+2. You'll see a list of services (Todoist, Telegram, Slack, Microsoft 365, Google, etc.)
 3. Enable the ones you use — click each one and follow the login prompts
 4. These connectors are **tied to your account**, so they'll work in every project automatically
+
+**Note:** Some services (like Jira, Confluence, WhatsApp) require manual MCP server setup instead of built-in connectors. The onboarding AI will guide you through these if needed.
 
 ---
 
@@ -176,5 +183,6 @@ Have these ready so the setup goes faster:
 ## Good to Know
 
 - **Claude Code works everywhere** — after this setup, you can use `claude` in any folder on your Mac for any task (coding, writing, research, etc.)
-- **Your service connections are global** — Telegram, Gmail, Todoist etc. are tied to your Claude account, not to a specific folder. They'll work in any project.
+- **Your service connections are global** — Telegram, Gmail, Todoist, Slack, MS365 etc. are tied to your Claude account, not to a specific folder. They'll work in any project.
 - **Second Brain is just one project** — your `second-brain` folder is where your personal knowledge lives, but Claude Code itself is a general-purpose tool you can use for anything.
+- **Optional advanced features** — Fragment Memory (persistent AI memory) and Proactive Layer (real-time monitoring) can be added later during onboarding. They're included in the repo but not required.
